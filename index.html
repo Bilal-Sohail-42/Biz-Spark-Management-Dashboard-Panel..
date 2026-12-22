@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Biz Spark | Organization Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- LOGIN SCREEN -->
+
+    <div class="login-screen" id="loginScreen">
+
+        <div class="login-box">
+
+            <h1 class="logo">BIZ <span>SPARK</span></h1>
+
+            <p>Organization Management System</p>
+
+            <label for="roleSelect">Select Your Position</label>
+
+            <select id="roleSelect">
+                <option value="CEO">Chief Executive Officer</option>
+                <option value="Secretary">Executive Secretary</option>
+                <option value="Finance">Finance Manager</option>
+                <option value="Procurement">Procurement Manager</option>
+                <option value="HR">HR Manager</option>
+                <option value="Business">Business Development Manager</option>
+                <option value="Operations">Operations Manager</option>
+                <option value="Marketing">Marketing Manager</option>
+                <option value="Legal">Legal Officer</option>
+                <option value="IT">IT Manager</option>
+            </select>
+
+            <button onclick="login()">Login to Dashboard</button>
+
+            <small>Access for organizational structure</small>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <div class="dashboard" id="dashboard">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <h2 class="logo">BIZ <span>SPARK</span></h2>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <a class="nav-link active"
+               onclick="showSection('home', this)">
+                Dashboard
+            </a>
+
+            <a class="nav-link"
+               onclick="showSection('organization', this)">
+                My Organization
+            </a>
+
+            <a class="nav-link"
+               onclick="showSection('profile', this)">
+                My Profile
+            </a>
+
+            <div class="sidebar-bottom">
+
+                <button class="logout-btn" onclick="logout()">
+                    Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- SIDEBAR OVERLAY -->
+
+        <div class="sidebar-overlay"
+             id="sidebarOverlay"
+             onclick="toggleSidebar()">
+        </div>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <!-- RESPONSIVE TOGGLE BUTTON -->
+
+                    <button class="menu-btn"
+                            id="menuBtn"
+                            onclick="toggleSidebar()">
+                        ☰
+                    </button>
+
+                    <div>
+                        <h2 id="pageTitle">Dashboard</h2>
+
+                        <p>Biz Spark Organization Management</p>
+                    </div>
+
+                </div>
+
+                <div class="user-info">
+
+                    <div class="user-icon">BS</div>
+
+                    <div>
+                        <strong id="userName">Employee</strong>
+
+                        <small id="userPosition">Position</small>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD HOME -->
+
+            <section id="home" class="section active">
+
+                <div class="welcome">
+
+                    <h2>Welcome to Biz Spark</h2>
+
+                    <p>
+                        Manage your department and view your authorized
+                        organizational structure.
+                    </p>
+
+                </div>
+
+
+                <div class="stats">
+
+                    <div class="stat-card">
+
+                        <h3>My Position</h3>
+
+                        <p id="statPosition">Employee</p>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <h3>Department</h3>
+
+                        <p id="statDepartment">Department</p>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <h3>Access Level</h3>
+
+                        <p id="statAccess">Department</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <h3>Organizational Structure</h3>
+
+                    <p>
+                        View your department, reporting staff,
+                        and authorized organizational information.
+                    </p>
+
+                    <button onclick="showSection('organization')">
+                        View Organization
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- ORGANIZATION -->
+
+            <section id="organization" class="section">
+
+                <div class="content-card">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h3>Organization Structure</h3>
+
+                            <p id="orgDescription">
+                                Authorized organization view
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div id="orgChart" class="org-chart"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PROFILE -->
+
+            <section id="profile" class="section">
+
+                <div class="content-card">
+
+                    <h3>My Profile</h3>
+
+                    <div class="profile-row">
+
+                        <label>Organization</label>
+
+                        <p>Biz Spark Private Limited</p>
+
+                    </div>
+
+                    <div class="profile-row">
+
+                        <label>Employee Position</label>
+
+                        <p id="profilePosition">Employee</p>
+
+                    </div>
+
+                    <div class="profile-row">
+
+                        <label>Department</label>
+
+                        <p id="profileDepartment">Department</p>
+
+                    </div>
+
+                    <div class="profile-row">
+
+                        <label>Access Level</label>
+
+                        <p id="profileAccess">Department</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
